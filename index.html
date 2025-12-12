@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Yahtsar Social Tracker - Post & Content Builder for faith-based youth outreach">
+  <meta name="theme-color" content="#7c3aed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Yahtsar Social">
+
+  <title>Yahtsar Social Tracker</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-96.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">✝</span>
+        <h1>Yahtsar Social</h1>
+      </div>
+      <div class="header-actions">
+        <button id="notificationBtn" class="icon-btn" title="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="notification-badge" id="notificationBadge" style="display: none;">0</span>
+        </button>
+        <button id="settingsBtn" class="icon-btn" title="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Navigation Tabs -->
+  <nav class="main-tabs">
+    <button class="tab-btn active" data-tab="tracker">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 11l3 3L22 4"></path>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+      </svg>
+      <span>Tracker</span>
+    </button>
+    <button class="tab-btn" data-tab="creator">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+      </svg>
+      <span>Creator</span>
+    </button>
+    <button class="tab-btn" data-tab="ideas">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+      </svg>
+      <span>Ideas</span>
+    </button>
+    <button class="tab-btn" data-tab="analytics">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="20" x2="18" y2="10"></line>
+        <line x1="12" y1="20" x2="12" y2="4"></line>
+        <line x1="6" y1="20" x2="6" y2="14"></line>
+      </svg>
+      <span>Analytics</span>
+    </button>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <!-- TRACKER TAB -->
+    <section id="tracker-tab" class="tab-content active">
+      <div class="section-header">
+        <h2>Post Tracker</h2>
+        <button id="addPostBtn" class="primary-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Post
+        </button>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>Platform:</label>
+          <select id="filterPlatform">
+            <option value="all">All Platforms</option>
+            <option value="x">X (Twitter)</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="reddit">Reddit</option>
+            <option value="tiktok">TikTok</option>
+            <option value="youtube">YouTube</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Status:</label>
+          <select id="filterStatus">
+            <option value="all">All Status</option>
+            <option value="draft">Draft</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="posted">Posted</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>App:</label>
+          <select id="filterApp">
+            <option value="all">All Apps</option>
+            <option value="bible">Bible App</option>
+            <option value="map">Map App</option>
+            <option value="general">General</option>
+          </select>
+        </div>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchPosts" placeholder="Search posts...">
+        </div>
+      </div>
+
+      <!-- Posts List -->
+      <div id="postsList" class="posts-list">
+        <!-- Posts will be rendered here -->
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+          </svg>
+          <h3>No posts yet</h3>
+          <p>Start tracking your social media content by adding your first post.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATOR TAB -->
+    <section id="creator-tab" class="tab-content">
+      <div class="section-header">
+        <h2>Content Creator</h2>
+      </div>
+
+      <!-- Creator Form -->
+      <div class="creator-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="creatorApp">App</label>
+            <select id="creatorApp">
+              <option value="bible">Bible App</option>
+              <option value="map">Map App</option>
+              <option value="general">General Yahtsar</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="creatorPlatform">Platform</label>
+            <select id="creatorPlatform">
+              <option value="x">X (Twitter)</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="reddit">Reddit</option>
+              <option value="tiktok">TikTok</option>
+              <option value="youtube">YouTube</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="creatorType">Content Type</label>
+            <select id="creatorType">
+              <option value="post">Social Post</option>
+              <option value="video">Video Script</option>
+              <option value="thread">Thread</option>
+              <option value="carousel">Carousel</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="creatorTone">Tone</label>
+            <select id="creatorTone">
+              <option value="edgy">Edgy (Youth Outreach)</option>
+              <option value="professional">Professional</option>
+              <option value="inspirational">Inspirational</option>
+              <option value="educational">Educational</option>
+              <option value="conversational">Conversational</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="creatorAudience">Target Audience</label>
+            <select id="creatorAudience">
+              <option value="young-secular">Young Secular</option>
+              <option value="young-christian">Young Christian</option>
+              <option value="general">General Audience</option>
+              <option value="academic">Academic/Scholarly</option>
+              <option value="seekers">Faith Seekers</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="creatorTopic">Topic / Verse / Reference</label>
+          <input type="text" id="creatorTopic" placeholder="e.g., John 3:16, Archaeology of Jerusalem, God's grace">
+        </div>
+
+        <div class="form-group full-width">
+          <label for="creatorNotes">Additional Notes (optional)</label>
+          <textarea id="creatorNotes" rows="3" placeholder="Any specific angle, CTA, or requirements..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button id="generateContent" class="primary-btn large">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            Gen 3 Variations
+          </button>
+          <button id="generateSingle" class="secondary-btn">
+            Gen 1 Draft
+          </button>
+        </div>
+      </div>
+
+      <!-- Generated Content Area -->
+      <div id="generatedContent" class="generated-content" style="display: none;">
+        <h3>Generated Content</h3>
+        <div id="contentVariations" class="content-variations">
+          <!-- Generated variations will appear here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- IDEAS TAB -->
+    <section id="ideas-tab" class="tab-content">
+      <div class="section-header">
+        <h2>Idea Bank</h2>
+        <button id="addIdeaBtn" class="secondary-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Idea
+        </button>
+      </div>
+
+      <!-- Idea Categories -->
+      <div class="idea-categories">
+        <button class="category-btn active" data-category="all">All</button>
+        <button class="category-btn" data-category="bible-post">Bible Posts</button>
+        <button class="category-btn" data-category="map-post">Map Posts</button>
+        <button class="category-btn" data-category="bible-video">Bible Videos</button>
+        <button class="category-btn" data-category="map-video">Map Videos</button>
+        <button class="category-btn" data-category="custom">My Ideas</button>
+      </div>
+
+      <!-- Ideas Grid -->
+      <div id="ideasGrid" class="ideas-grid">
+        <!-- Ideas will be rendered here -->
+      </div>
+    </section>
+
+    <!-- ANALYTICS TAB -->
+    <section id="analytics-tab" class="tab-content">
+      <div class="section-header">
+        <h2>Analytics Dashboard</h2>
+        <div class="date-range-picker">
+          <select id="analyticsRange">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="all">All time</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Stats Overview -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon posts">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="totalPosts">0</span>
+            <span class="stat-label">Total Posts</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon views">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="totalViews">0</span>
+            <span class="stat-label">Total Views</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon likes">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="totalLikes">0</span>
+            <span class="stat-label">Total Likes</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon engagement">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value" id="totalComments">0</span>
+            <span class="stat-label">Comments</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform Breakdown -->
+      <div class="analytics-section">
+        <h3>Platform Performance</h3>
+        <div id="platformChart" class="chart-container">
+          <canvas id="platformCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Engagement Over Time -->
+      <div class="analytics-section">
+        <h3>Engagement Over Time</h3>
+        <div id="engagementChart" class="chart-container">
+          <canvas id="engagementCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Top Performing Posts -->
+      <div class="analytics-section">
+        <h3>Top Performing Posts</h3>
+        <div id="topPosts" class="top-posts-list">
+          <!-- Top posts will be rendered here -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add/Edit Post Modal -->
+  <div id="postModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="postModalTitle">Add New Post</h3>
+        <button class="close-btn" id="closePostModal">&times;</button>
+      </div>
+      <form id="postForm">
+        <input type="hidden" id="postId">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postTitle">Title / Description *</label>
+            <input type="text" id="postTitle" required placeholder="Brief description of the post">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postPlatform">Platform *</label>
+            <select id="postPlatform" required>
+              <option value="">Select Platform</option>
+              <option value="x">X (Twitter)</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="reddit">Reddit</option>
+              <option value="tiktok">TikTok</option>
+              <option value="youtube">YouTube</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="postApp">App *</label>
+            <select id="postApp" required>
+              <option value="">Select App</option>
+              <option value="bible">Bible App</option>
+              <option value="map">Map App</option>
+              <option value="general">General</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postUrl">URL (optional)</label>
+            <input type="url" id="postUrl" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label for="postDate">Date *</label>
+            <input type="date" id="postDate" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postStatus">Status *</label>
+            <select id="postStatus" required>
+              <option value="draft">Draft</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="posted">Posted</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="postType">Content Type</label>
+            <select id="postType">
+              <option value="post">Post</option>
+              <option value="video">Video</option>
+              <option value="thread">Thread</option>
+              <option value="carousel">Carousel</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="postContent">Content / Script</label>
+          <textarea id="postContent" rows="4" placeholder="Full post content or script..."></textarea>
+        </div>
+
+        <!-- Analytics Section (for posted items) -->
+        <div id="analyticsSection" class="analytics-input-section" style="display: none;">
+          <h4>Manual Analytics</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="postViews">Views</label>
+              <input type="number" id="postViews" min="0" value="0">
+            </div>
+            <div class="form-group">
+              <label for="postLikes">Likes</label>
+              <input type="number" id="postLikes" min="0" value="0">
+            </div>
+            <div class="form-group">
+              <label for="postComments">Comments</label>
+              <input type="number" id="postComments" min="0" value="0">
+            </div>
+            <div class="form-group">
+              <label for="postShares">Shares</label>
+              <input type="number" id="postShares" min="0" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="postNotes">Notes</label>
+          <textarea id="postNotes" rows="2" placeholder="Any additional notes..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelPostBtn">Cancel</button>
+          <button type="submit" class="primary-btn" id="savePostBtn">Save Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Settings</h3>
+        <button class="close-btn" id="closeSettingsModal">&times;</button>
+      </div>
+      <div class="settings-content">
+        <div class="settings-section">
+          <h4>Notifications</h4>
+          <div class="setting-item">
+            <label>
+              <input type="checkbox" id="enableNotifications">
+              Enable Browser Notifications
+            </label>
+          </div>
+          <div class="setting-item">
+            <label for="dailyReminder">Daily Reminder Time</label>
+            <input type="time" id="dailyReminder" value="09:00">
+          </div>
+          <div class="setting-item">
+            <label>
+              <input type="checkbox" id="weeklyReminder">
+              Weekly Content Review Reminder
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>Claude API (Optional)</h4>
+          <div class="setting-item">
+            <label for="claudeApiKey">API Key</label>
+            <input type="password" id="claudeApiKey" placeholder="sk-ant-...">
+            <small>For AI-enhanced content generation</small>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h4>Data Management</h4>
+          <div class="setting-item">
+            <button id="exportData" class="secondary-btn">Export All Data</button>
+            <button id="importData" class="secondary-btn">Import Data</button>
+          </div>
+          <div class="setting-item danger">
+            <button id="clearData" class="danger-btn">Clear All Data</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="primary-btn" id="saveSettingsBtn">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Idea Modal -->
+  <div id="ideaModal" class="modal" style="display: none;">
+    <div class="modal-content small">
+      <div class="modal-header">
+        <h3>Add New Idea</h3>
+        <button class="close-btn" id="closeIdeaModal">&times;</button>
+      </div>
+      <form id="ideaForm">
+        <div class="form-group">
+          <label for="ideaTitle">Idea Title *</label>
+          <input type="text" id="ideaTitle" required placeholder="Brief idea description">
+        </div>
+        <div class="form-group">
+          <label for="ideaCategory">Category *</label>
+          <select id="ideaCategory" required>
+            <option value="bible-post">Bible Post</option>
+            <option value="map-post">Map Post</option>
+            <option value="bible-video">Bible Video</option>
+            <option value="map-video">Map Video</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ideaDescription">Description</label>
+          <textarea id="ideaDescription" rows="3" placeholder="More details about the idea..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelIdeaBtn">Cancel</button>
+          <button type="submit" class="primary-btn">Save Idea</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="importFileInput" accept=".json" style="display: none;">
+
+  <!-- Scripts -->
+  <script src="js/templates.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW registered:', reg.scope))
+          .catch(err => console.error('SW registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
